@@ -480,7 +480,10 @@ const CONFIG={
   tiktok:"https://www.tiktok.com/@evo.education",
   youtube:"https://www.youtube.com/@EVO_Corporation",
   // Đăng ký được gửi tới email qua FormSubmit (lần đầu cần bấm xác nhận trong email). Có thể đổi sang Worker Telegram.
-  endpoint:"https://formsubmit.co/ajax/longgiang382@gmail.com"
+  endpoint:"https://formsubmit.co/ajax/longgiang382@gmail.com",
+  // Google Sheet "[EVO EDU | SALE] SITE SUBMITED" qua Google Apps Script
+  sheetUrl:"https://script.google.com/macros/s/AKfycbydywmeMsSh1EIPb7UlYid8g5z0Hh2qa-rE2NPVxIblqpyJiyJ-JRFsuByf0v6IeGXz/exec",
+  area:"Ecopark"
 };
 /* ================================== */
 const COURSES=[
@@ -618,8 +621,13 @@ document.addEventListener('submit',async e=>{
  const btn=f.querySelector('.sb');btn.disabled=true;btn.textContent='Đang gửi…';
  const payload={phu_huynh:d.name.trim(),dien_thoai:d.phone.trim(),ten_be:d.child.trim(),tuoi:d.age,bo_mon:d.subjects,khoa_hoc:d.course||'Chưa chọn khóa cụ thể',ghi_chu:d.note,thoi_gian:new Date().toLocaleString('vi-VN'),trang:location.href};
  try{
-  if(CONFIG.endpoint){const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'🔔 Đăng ký học thử mới – bé '+payload.ten_be,_template:'table',_captcha:'false',...payload})});if(!r.ok)throw 0}
-  else console.warn('Chưa cấu hình CONFIG.endpoint – đăng ký chưa được gửi tới bạn.',payload);
+  const jobs=[];
+  if(CONFIG.sheetUrl){ // ghi vào Google Sheet (cột: fullname, phone_number, address, subject, age, email, note)
+   const row={fullname:payload.phu_huynh+' - PH Học viên: '+payload.ten_be,phone_number:payload.dien_thoai,address:CONFIG.area,subject:payload.bo_mon+(d.course?' – '+d.course:''),age:payload.tuoi,email:'',note:payload.ghi_chu||''};
+   jobs.push(fetch(CONFIG.sheetUrl+'?'+new URLSearchParams(row),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)}))}
+  if(CONFIG.endpoint)jobs.push(fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'🔔 Đăng ký học thử mới – bé '+payload.ten_be,_template:'table',_captcha:'false',...payload})}).then(r=>{if(!r.ok)throw 0}));
+  if(!jobs.length)console.warn('Chưa cấu hình nơi nhận đăng ký.',payload);
+  else if((await Promise.allSettled(jobs)).every(r=>r.status==='rejected'))throw 0;
   sessionStorage.setItem('evo_done','1');
   document.querySelectorAll('form.rf').forEach(x=>{x.querySelector('.fields').style.display='none';x.querySelector('.ok').style.display='block'});
   confetti();if(f.closest('#md'))setTimeout(closeM,3800);
