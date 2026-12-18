@@ -21,3 +21,7 @@ Kéo thả thư mục lên Netlify Drop / Cloudflare Pages / Vercel (miễn phí
 ## Trợ lý AI (chatbot)
 
 Nút robot ở cụm nút góc phải (trên Zalo và nút gọi). Trợ lý dùng chung máy chủ với kids.evo.edu.vn (`https://kids.evo.edu.vn/api/chat`, chạy Gemini trên Vercel), nên chỉ cần đặt `GEMINI_API_KEY` một lần ở dự án Vercel `kids-evo-edu-vn`. Ảnh trợ lý: `tro-ly.png`. Trợ lý không tự hiện khi popup đăng ký đang mở, và popup không tự hiện khi phụ huynh đang chat.
+
+## Ảnh lớp học
+
+Ảnh thật nằm trong `anh/lop/` (mỗi ảnh 2 cỡ: `-s.jpg` để hiển thị, bản không `-s` để phóng to). Mục "Ảnh lớp học" (`#anh-lop`) có lọc theo môn và xem ảnh lớn; mục "Ngoại khóa & cuộc thi" có thêm khối ảnh đội EVO STAR tại giải VEX. Thêm ảnh: chép 2 cỡ vào `anh/lop/` rồi thêm một dòng `<figure data-nhom="code|robo|art|thi">` giống các dòng sẵn có.
