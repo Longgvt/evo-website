@@ -17,3 +17,7 @@ Muốn thông báo tức thì qua Telegram thì dùng phương án dưới (tùy
 
 ## 3. Đưa lên mạng lấy link
 Kéo thả thư mục lên Netlify Drop / Cloudflare Pages / Vercel (miễn phí) → gửi link cho khách.
+
+## Trợ lý AI (chatbot)
+
+Nút robot ở cụm nút góc phải (trên Zalo và nút gọi). Trợ lý dùng chung máy chủ với kids.evo.edu.vn (`https://kids.evo.edu.vn/api/chat`, chạy Gemini trên Vercel), nên chỉ cần đặt `GEMINI_API_KEY` một lần ở dự án Vercel `kids-evo-edu-vn`. Ảnh trợ lý: `tro-ly.png`. Trợ lý không tự hiện khi popup đăng ký đang mở, và popup không tự hiện khi phụ huynh đang chat.
