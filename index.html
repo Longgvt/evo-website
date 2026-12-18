@@ -269,14 +269,14 @@ body.lock{overflow:hidden}
 .lhbox-x{position:absolute;top:14px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}
 .lhbox-n{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:0;background:var(--or);color:#3a2200;font-size:32px;line-height:1;cursor:pointer}
 .lhbox-p{left:14px}.lhbox-nx{right:14px}
-.vexr{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:16px;margin-top:22px;align-items:stretch}
+.vexr{display:grid;grid-template-columns:1.2fr 1.5fr 1fr 1fr;gap:16px;margin-top:22px;align-items:stretch}
 .vexr-t{padding:24px;border-radius:var(--r);background:linear-gradient(135deg,var(--bl),var(--bld));color:#fff}
 .vexr-t .tag{color:#fff;text-transform:none;letter-spacing:0;display:inline-block;font-size:12px;font-weight:700;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;margin-bottom:10px}
-.vexr-t h3{font-size:21px;margin-bottom:8px}.vexr-t p{color:#d6e6f6;font-size:14.5px}
+.vexr-t h3{font-size:21px;margin-bottom:8px}.vexr-t p{color:#d6e6f6;font-size:14.5px}.vexr-t b{color:#fff}
 .vexr figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;min-height:200px}
 .vexr figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vexr figcaption{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--bld);font-weight:700;font-size:13px;border-radius:999px;padding:3px 11px}
-@media(max-width:900px){.vexr{grid-template-columns:1fr 1fr}.vexr-t,.vexr figure:last-child{grid-column:span 2}}
+@media(max-width:900px){.vexr{grid-template-columns:1fr 1fr}.vexr-t,.vexr figure.big{grid-column:span 2}.vexr figure.big{min-height:260px}}
 @media(max-width:600px){.lh-grid{columns:2 140px;column-gap:10px}.lh-grid figure{margin-bottom:10px;border-radius:14px}.lh-grid figcaption{font-size:13px;padding:7px 10px 9px}.lhbox{padding:56px 8px 90px}.lhbox-n{top:auto;bottom:18px;translate:none}.lhbox-p{left:calc(50% - 64px)}.lhbox-nx{right:calc(50% - 64px)}.vexr figure{min-height:150px}}
 
 /* ===== Trợ lý AI EVO (Gemini, dùng chung máy chủ với kids.evo.edu.vn) ===== */
@@ -440,6 +440,7 @@ body.lock{overflow:hidden}
     <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-robot-dau-tien.jpg" aria-label="Phóng to ảnh: Robot đầu tiên, nụ cười đầu tiên"><img src="anh/lop/robo-robot-dau-tien-s.jpg" alt="Bé cười tươi bên robot LEGO vừa lắp xong" loading="lazy" width="560" height="459"></button><figcaption>Robot đầu tiên, nụ cười đầu tiên</figcaption></figure>
     <figure data-nhom="code"><button type="button" data-full="anh/lop/coding-game-phi-thuyen.jpg" aria-label="Phóng to ảnh: Tự làm game bắn phi thuyền"><img src="anh/lop/coding-game-phi-thuyen-s.jpg" alt="Học viên chạy thử trò chơi bắn phi thuyền tự làm bằng GameMaker" loading="lazy" width="560" height="523"></button><figcaption>Tự làm game bắn phi thuyền</figcaption></figure>
     <figure data-nhom="art"><button type="button" data-full="anh/lop/art-chibi.jpg" aria-label="Phóng to ảnh: Bức chibi khoe cả lớp"><img src="anh/lop/art-chibi-s.jpg" alt="Bé gái khoe bức tranh chibi tự vẽ" loading="lazy" width="560" height="431"></button><figcaption>Bức chibi khoe cả lớp</figcaption></figure>
+    <figure data-nhom="thi"><button type="button" data-full="anh/lop/vsar-doi-hinh.jpg" aria-label="Phóng to ảnh: Đội EVO tại VSAR 2025 – 2026"><img src="anh/lop/vsar-doi-hinh-s.jpg" alt="Thầy và các học viên EVO chụp ảnh tại Cuộc thi Vô địch Quốc gia STEM, AI và Robotics năm học 2025 – 2026" loading="lazy" width="640" height="510"></button><figcaption>Đội EVO tại VSAR 2025 – 2026</figcaption></figure>
     <figure data-nhom="thi"><button type="button" data-full="anh/lop/thi-san-tap.jpg" aria-label="Phóng to ảnh: Cả lớp hò reo khi robot ghi điểm"><img src="anh/lop/thi-san-tap-s.jpg" alt="Các bạn hò reo khi robot VEX IQ ghi điểm trên sân tập" loading="lazy" width="560" height="507"></button><figcaption>Cả lớp hò reo khi robot ghi điểm</figcaption></figure>
     <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-canh-tay.jpg" aria-label="Phóng to ảnh: Thử cánh tay robot tự lắp"><img src="anh/lop/robo-canh-tay-s.jpg" alt="Hai bạn nhỏ cười thích thú khi thử cánh tay robot tự lắp" loading="lazy" width="560" height="431"></button><figcaption>Thử cánh tay robot tự lắp</figcaption></figure>
     <figure data-nhom="art"><button type="button" data-full="anh/lop/art-nhan-vat.jpg" aria-label="Phóng to ảnh: Nhân vật đầu tiên con tự vẽ"><img src="anh/lop/art-nhan-vat-s.jpg" alt="Bé gái khoe nhân vật tự vẽ trên iPad" loading="lazy" width="560" height="431"></button><figcaption>Nhân vật đầu tiên con tự vẽ</figcaption></figure>
@@ -468,6 +469,10 @@ body.lock{overflow:hidden}
     <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-quat.jpg" aria-label="Phóng to ảnh: Lập trình cho cánh quạt quay"><img src="anh/lop/robo-quat-s.jpg" alt="Bé lập trình trên iPad cho mô hình cánh quạt LEGO" loading="lazy" width="560" height="479"></button><figcaption>Lập trình cho cánh quạt quay</figcaption></figure>
     <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-xe-cho-nguoi.jpg" aria-label="Phóng to ảnh: Xe chở nhân vật LEGO"><img src="anh/lop/robo-xe-cho-nguoi-s.jpg" alt="Bé cầm chiếc xe LEGO chở nhân vật" loading="lazy" width="560" height="476"></button><figcaption>Xe chở nhân vật LEGO</figcaption></figure>
     <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-cau-truc.jpg" aria-label="Phóng to ảnh: Cẩu trục có đèn và động cơ"><img src="anh/lop/robo-cau-truc-s.jpg" alt="Bé ngồi khoe mô hình cẩu trục LEGO có đèn" loading="lazy" width="560" height="575"></button><figcaption>Cẩu trục có đèn và động cơ</figcaption></figure>
+    <figure data-nhom="thi"><button type="button" data-full="anh/lop/vsar-tran-dau.jpg" aria-label="Phóng to ảnh: Vào trận tại VSAR"><img src="anh/lop/vsar-tran-dau-s.jpg" alt="Học viên EVO đặt robot vào sân trước trận đấu VSAR" loading="lazy" width="640" height="427"></button><figcaption>Vào trận tại VSAR</figcaption></figure>
+    <figure data-nhom="thi"><button type="button" data-full="anh/lop/vsar-tap-trung.jpg" aria-label="Phóng to ảnh: Tập trung theo dõi robot"><img src="anh/lop/vsar-tap-trung-s.jpg" alt="Hai bạn nhỏ của EVO tập trung theo dõi robot trên sân thi đấu VSAR" loading="lazy" width="640" height="513"></button><figcaption>Tập trung theo dõi robot</figcaption></figure>
+    <figure data-nhom="thi"><button type="button" data-full="anh/lop/vsar-trong-tai.jpg" aria-label="Phóng to ảnh: Trọng tài kiểm tra robot"><img src="anh/lop/vsar-trong-tai-s.jpg" alt="Học viên EVO chuẩn bị robot cùng trọng tài tại sân đấu VSAR" loading="lazy" width="640" height="432"></button><figcaption>Trọng tài kiểm tra robot</figcaption></figure>
+    <figure data-nhom="thi"><button type="button" data-full="anh/lop/vsar-giai-lao.jpg" aria-label="Phóng to ảnh: Giờ nghỉ giữa các trận"><img src="anh/lop/vsar-giai-lao-s.jpg" alt="Các bạn đội EVO nghỉ giữa giờ thi đấu VSAR" loading="lazy" width="640" height="388"></button><figcaption>Giờ nghỉ giữa các trận</figcaption></figure>
   </div>
   <div class="lh-more"><button type="button" class="btn ghost" id="lhMore">Xem thêm ảnh</button></div>
 </div></section>
@@ -496,10 +501,10 @@ body.lock{overflow:hidden}
   </div>
 
   <div class="vexr rv">
-    <div class="vexr-t"><span class="tag">🏆 VEX Robotics Vietnam National Championship</span><h3>Đội EVO STAR ra sân đấu quốc gia</h3><p>Robot VEX IQ do các con tự lắp, tự lập trình, thi cùng các đội từ nhiều trường trên cả nước. Các con tự trình bày cách robot hoạt động với ban giám khảo.</p></div>
-    <figure><img src="anh/lop/thi-vex-quoc-gia-s.jpg" alt="Học viên EVO thi đấu robot VEX IQ tại giải quốc gia" loading="lazy"><figcaption>Trận đấu VEX IQ</figcaption></figure>
-    <figure><img src="anh/lop/thi-giam-khao-s.jpg" alt="Đội EVO STAR trình bày robot với ban giám khảo" loading="lazy"><figcaption>Trình bày với giám khảo</figcaption></figure>
-    <figure><img src="anh/lop/thi-san-tap-s.jpg" alt="Các bạn hò reo khi robot ghi điểm trên sân tập" loading="lazy" style="object-position:center 30%"><figcaption>Luyện tập tại EVO</figcaption></figure>
+    <div class="vexr-t"><span class="tag">🏆 Thi đấu robot</span><h3>Robot của con ra sân đấu thật</h3><p><b>VSAR 2025 – 2026</b> (Cuộc thi Vô địch Quốc gia STEM, AI &amp; Robotics, Khu Công nghệ cao Hòa Lạc, 10/5/2026) và <b>VEX Robotics Vietnam National Championship</b>: robot do các con tự lắp, tự lập trình, thi cùng các đội trên cả nước.</p></div>
+    <figure class="big"><img src="anh/lop/vsar-doi-hinh-s.jpg" alt="Thầy và các học viên EVO tại Cuộc thi Vô địch Quốc gia STEM, AI và Robotics năm học 2025 – 2026" loading="lazy"><figcaption>Đội EVO tại VSAR</figcaption></figure>
+    <figure><img src="anh/lop/vsar-trong-tai-s.jpg" alt="Học viên EVO chuẩn bị robot cùng trọng tài tại sân đấu VSAR" loading="lazy"><figcaption>Vào trận tại VSAR</figcaption></figure>
+    <figure><img src="anh/lop/thi-giam-khao-s.jpg" alt="Đội EVO STAR trình bày robot với ban giám khảo giải VEX" loading="lazy"><figcaption>EVO STAR tại giải VEX</figcaption></figure>
   </div>
 </div></section>
 
