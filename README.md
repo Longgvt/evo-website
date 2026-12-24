@@ -1,4 +1,4 @@
-# Website trung tâm lập trình
+# Website trường học lập trình
 
 ## 1. Sửa thông tin
 Mở `index.html`, sửa khối `CONFIG` (tên, địa chỉ, SĐT, Zalo) và mảng `COURSES` (khóa học, học phí...).
